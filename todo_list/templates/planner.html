@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Планировщик задач на день</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .row-light { background-color: #ffffff; }
+        .row-dark { background-color: #f2f2f2; }
+        
+        .task-done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h2>📅 Планировщик на сегодня</h2>
+        </div>
+        <div class="card-body">
+
+            {% if tasks %}
+                
+                {% regroup tasks by category as task_groups %}
+
+                {% for group in task_groups %}
+                    <div class="mb-4">
+                        <h4 class="text-primary border-bottom pb-2">{{ group.grouper }}</h4>
+                        
+                        <ol class="list-group list-group-numbered">
+                            {% for task in group.list %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center {% cycle 'row-light' 'row-dark' %}">
+                                    
+                                    <div class="ms-2 me-auto">
+                                        {% if task.completed %}
+                                            <span class="task-done">{{ task.title }}</span>
+                                            <span class="badge bg-success rounded-pill ms-2">Выполнено</span>
+                                        {% else %}
+                                            <span class="fw-bold">{{ task.title }}</span>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <span class="badge bg-secondary rounded-pill">{{ task.time }}</span>
+                                </li>
+
+                            {% endfor %}
+                        </ol>
+                    </div>
+                {% endfor %}
+
+            {% else %}
+                <!-- if task list is empty -->
+                <div class="alert alert-success text-center">
+                    На сегодня задач нет! Отдыхайте.
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
